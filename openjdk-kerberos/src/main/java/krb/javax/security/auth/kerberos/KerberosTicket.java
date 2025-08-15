@@ -35,10 +35,10 @@ import krb.javax.security.auth.Refreshable;
 import javax.security.auth.Destroyable;
 import javax.security.auth.DestroyFailedException;
 
-import sun.misc.HexDumpEncoder;
-import sun.security.krb5.EncryptionKey;
-import sun.security.krb5.Asn1Exception;
-import sun.security.util.*;
+import krb.sun.misc.HexDumpEncoder;
+import krb.sun.security.krb5.EncryptionKey;
+import krb.sun.security.krb5.Asn1Exception;
+import krb.sun.security.util.*;
 
 /**
  * This class encapsulates a Kerberos ticket and associated
@@ -551,10 +551,10 @@ public class KerberosTicket implements Destroyable, Refreshable,
             throw new RefreshFailedException("This ticket is past "
                                              + "its last renewal time.");
         Throwable e = null;
-        sun.security.krb5.Credentials krb5Creds = null;
+        krb.sun.security.krb5.Credentials krb5Creds = null;
 
         try {
-            krb5Creds = new sun.security.krb5.Credentials(asn1Encoding,
+            krb5Creds = new krb.sun.security.krb5.Credentials(asn1Encoding,
                                                     client.toString(),
                                                     server.toString(),
                                                     sessionKey.getEncoded(),
@@ -566,7 +566,7 @@ public class KerberosTicket implements Destroyable, Refreshable,
                                                     renewTill,
                                                     clientAddresses);
             krb5Creds = krb5Creds.renew();
-        } catch (sun.security.krb5.KrbException krbException) {
+        } catch (krb.sun.security.krb5.KrbException krbException) {
             e = krbException;
         } catch (java.io.IOException ioException) {
             e = ioException;

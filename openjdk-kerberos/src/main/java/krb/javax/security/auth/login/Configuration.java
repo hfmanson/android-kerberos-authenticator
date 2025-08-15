@@ -37,7 +37,7 @@ import java.security.Provider;
 import java.security.Security;
 import java.util.Objects;
 
-import sun.security.jca.GetInstance;
+import krb.sun.security.jca.GetInstance;
 
 /**
  * A Configuration object is responsible for specifying which LoginModules
@@ -238,7 +238,7 @@ public abstract class Configuration {
                     }
                 });
                 if (config_class == null) {
-                    config_class = "sun.security.provider.ConfigFile";
+                    config_class = "krb.sun.security.provider.ConfigFile";
                 }
 
                 try {

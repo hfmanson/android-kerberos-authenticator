@@ -67,7 +67,7 @@ public class UserAuthenticationTask extends AsyncTask<Void, Void, TicketRequestR
     System.setProperty("java.security.krb5.kdc", domainController);
     //NOTE: Domain MUST be upper-case.
     System.setProperty("java.security.krb5.realm", adDomain.toUpperCase());
-    System.setProperty("sun.security.jgss.debug", Boolean.toString(debugWithCredentials));
+    System.setProperty("krb.sun.security.jgss.debug", Boolean.toString(debugWithCredentials));
 
     Krb5LoginModule lm = new Krb5LoginModule();
     subject = new Subject();

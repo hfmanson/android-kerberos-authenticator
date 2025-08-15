@@ -28,10 +28,10 @@ package krb.javax.security.auth.kerberos;
 import java.io.File;
 import java.security.AccessControlException;
 import java.util.Objects;
-import sun.security.krb5.EncryptionKey;
-import sun.security.krb5.KerberosSecrets;
-import sun.security.krb5.PrincipalName;
-import sun.security.krb5.RealmException;
+import krb.sun.security.krb5.EncryptionKey;
+import krb.sun.security.krb5.KerberosSecrets;
+import krb.sun.security.krb5.PrincipalName;
+import krb.sun.security.krb5.RealmException;
 
 /**
  * This class encapsulates a keytab file.
@@ -79,7 +79,7 @@ public final class KeyTab {
      * (can be missing). Itself has no content. In order to read content,
      * take a snapshot and read from it.
      *
-     * The snapshot is of type sun.security.krb5.internal.ktab.KeyTab, which
+     * The snapshot is of type krb.sun.security.krb5.internal.ktab.KeyTab, which
      * contains the content of the keytab file when the snapshot is taken.
      * Itself has no refresh function and mostly an immutable class (except
      * for the create/add/save methods only used by the ktab command).
@@ -217,9 +217,9 @@ public final class KeyTab {
 
     // Takes a snapshot of the keytab content. This method is called by
     // JavaxSecurityAuthKerberosAccessImpl so no more private
-    sun.security.krb5.internal.ktab.KeyTab takeSnapshot() {
+    krb.sun.security.krb5.internal.ktab.KeyTab takeSnapshot() {
         try {
-            return sun.security.krb5.internal.ktab.KeyTab.getInstance(file);
+            return krb.sun.security.krb5.internal.ktab.KeyTab.getInstance(file);
         } catch (AccessControlException ace) {
             if (file != null) {
                 // It's OK to show the name if caller specified it

@@ -28,9 +28,9 @@ import org.ietf.jgss.GSSException;
 import org.ietf.jgss.GSSManager;
 import org.ietf.jgss.GSSName;
 import org.ietf.jgss.Oid;
-import sun.security.jgss.GSSCaller;
-import sun.security.jgss.GSSManagerImpl;
-import sun.security.jgss.GSSUtil;
+import krb.sun.security.jgss.GSSCaller;
+import krb.sun.security.jgss.GSSManagerImpl;
+import krb.sun.security.jgss.GSSUtil;
 
 /** Task for getting a SPNEGO ticket for the provided service. */
 public class GetSpnegoTicketTask extends AsyncTask<String, Void, TicketRequestResult> {
@@ -61,7 +61,7 @@ public class GetSpnegoTicketTask extends AsyncTask<String, Void, TicketRequestRe
     System.setProperty("java.security.krb5.kdc", domainController);
     System.setProperty("java.security.krb5.realm", domain.toUpperCase());
 
-    System.setProperty("sun.security.jgss.debug", Boolean.toString(debugWithSensitiveData));
+    System.setProperty("krb.sun.security.jgss.debug", Boolean.toString(debugWithSensitiveData));
 
     GSSManager manager = new GSSManagerImpl(GSSCaller.CALLER_INITIATE, false);
 

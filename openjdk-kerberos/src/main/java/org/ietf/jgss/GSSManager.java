@@ -144,7 +144,7 @@ public abstract class GSSManager {
      * @return a GSSManager implementation
      */
     public static GSSManager getInstance() {
-        return new sun.security.jgss.GSSManagerImpl();
+        return new krb.sun.security.jgss.GSSManagerImpl();
     }
 
     /**

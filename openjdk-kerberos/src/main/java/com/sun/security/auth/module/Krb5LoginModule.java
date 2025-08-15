@@ -36,10 +36,10 @@ import krb.javax.security.auth.RefreshFailedException;
 import krb.javax.security.auth.kerberos.*;
 import krb.javax.security.auth.spi.*;
 import krb.javax.security.auth.callback.NameCallback;
-import sun.misc.HexDumpEncoder;
-import sun.security.jgss.krb5.Krb5Util;
-import sun.security.krb5.*;
-import sun.security.krb5.Credentials;
+import krb.sun.misc.HexDumpEncoder;
+import krb.sun.security.jgss.krb5.Krb5Util;
+import krb.sun.security.krb5.*;
+import krb.sun.security.krb5.Credentials;
 
 /**
  * <p> This <code>LoginModule</code> authenticates users using
@@ -473,7 +473,7 @@ public class Krb5LoginModule implements LoginModule {
         ticketCacheName = (String)options.get("ticketCache");
         keyTabName = (String)options.get("keyTab");
         if (keyTabName != null) {
-            keyTabName = sun.security.krb5.internal.ktab.KeyTab.normalize(
+            keyTabName = krb.sun.security.krb5.internal.ktab.KeyTab.normalize(
                          keyTabName);
         }
         princName = (String)options.get("principal");
@@ -539,7 +539,7 @@ public class Krb5LoginModule implements LoginModule {
                 if (debug) {
                     System.out.println("Refreshing Kerberos configuration");
                 }
-                sun.security.krb5.Config.refresh();
+                krb.sun.security.krb5.Config.refresh();
             } catch (KrbException ke) {
                 LoginException le = new LoginException(ke.getMessage());
                 le.initCause(ke);
@@ -547,7 +547,7 @@ public class Krb5LoginModule implements LoginModule {
             }
         }
         String principalProperty = System.getProperty
-            ("sun.security.krb5.principal");
+            ("krb.sun.security.krb5.principal");
         if (principalProperty != null) {
             krb5PrincName = new StringBuffer(principalProperty);
         } else {
