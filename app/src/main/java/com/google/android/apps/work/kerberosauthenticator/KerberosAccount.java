@@ -89,6 +89,8 @@ public class KerberosAccount {
       return null;
     }
     Account account = accounts[0];
+    am.setAccountVisibility(account, "com.android.chrome", AccountManager.VISIBILITY_USER_MANAGED_VISIBLE);
+    am.setAccountVisibility(account, "com.microsoft.emmx", AccountManager.VISIBILITY_USER_MANAGED_VISIBLE);
     String password = am.getPassword(account);
     String adDomain = am.getUserData(account, KEY_AD_DOMAIN);
     String domainController = am.getUserData(account, KEY_AD_DC);

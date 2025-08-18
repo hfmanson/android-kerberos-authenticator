@@ -92,14 +92,6 @@ public class KerberosAuthenticator extends AbstractAccountAuthenticator {
         String.format(
             "Received request to obtain token %s with account %s.", authTokenType, account));
 
-    // Request does not come from Chrome, deny access.
-    if (options == null
-        || !options.containsKey(AccountManager.KEY_ANDROID_PACKAGE_NAME)
-        || !Constants.CHROME_PACKAGE_NAME.equals(
-            options.get(AccountManager.KEY_ANDROID_PACKAGE_NAME))) {
-      return unsupportedOperationBundle("Unsupported caller app.");
-    }
-
     Bundle result = new Bundle();
     Matcher matcher = Constants.AUTH_TOKEN_PATTERN.matcher(authTokenType);
     String serviceName;
